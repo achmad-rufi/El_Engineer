@@ -3,325 +3,387 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Achmad Ma'Rufi Siddiq - Electrical Engineer Portfolio</title>
-    
+    <title>Achmad Ma'rufi Siddiq | Portofolio Teknik Elektro &amp; IoT</title>
+    <meta name="description" content="Portofolio Achmad Ma'rufi Siddiq, mahasiswa Teknik Elektro ITERA dengan fokus sistem tenaga listrik, pre-commissioning PLTS, dan embedded IoT.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    
-    <div id="particles-js"></div>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
-    <div class="loader" id="loader">
-        <div class="loader-content">
-            <div class="loader-circuit"></div>
-            <div class="loading-text">SYSTEM INITIALIZING...</div>
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="#ringkasan" class="brand">Achmad Ma'rufi Siddiq</a>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>Menu</span>
+            </button>
+
+            <nav aria-label="Navigasi utama" class="nav-wrap" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#ringkasan" class="nav-link">Ringkasan</a></li>
+                    <li><a href="#pengalaman" class="nav-link">Pengalaman</a></li>
+                    <li><a href="#keahlian" class="nav-link">Keahlian</a></li>
+                    <li><a href="#proyek" class="nav-link">Proyek</a></li>
+                    <li><a href="#kontak" class="nav-link">Kontak</a></li>
+                </ul>
+            </nav>
         </div>
-    </div>
-
-    <header class="header">
-        <nav class="nav-container">
-            <a href="#home" class="logo">
-                <span class="tag">&lt;</span>
-                <span class="logo-text">AR_DEV</span>
-                <span class="tag">/&gt;</span>
-            </a>
-            
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#journey" class="nav-link">Journey</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            
-            <div class="menu-toggle" id="menuToggle">
-                <span></span><span></span><span></span>
-            </div>
-        </nav>
     </header>
 
-    <section class="hero" id="home">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h2 class="greeting">Hi, I'm</h2>
-                <h1 class="name glitched-text">Achmad Ma'rufi<br><span class="highlight">Siddiq</span></h1>
-                
-                <div class="typing-container">
-                    <span class="static-text">I am </span>
-                    <span class="typing-text"></span>
-                </div>
+    <main id="main-content">
+        <section class="hero section" id="ringkasan">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="hero-role">Teknik Elektro ITERA · Sistem Tenaga, PLTS &amp; Embedded IoT</p>
+                    <h1>Achmad Ma'rufi Siddiq</h1>
+                    <p class="hero-summary">
+                        Mahasiswa S1 Teknik Elektro di Institut Teknologi Sumatera (IPK 3,14/4,00) yang berfokus pada analisis sistem tenaga listrik, instalasi serta quality control PLTS skala industri, dan perancangan perangkat keras IoT berbasis mikrokontroler hingga wahana UAV.
+                    </p>
 
-                <p class="description">
-                    Mahasiswa Teknik Elektro yang berfokus pada IoT, Power Systems, dan Web Development.
-                    Membangun solusi masa depan dengan kode dan sirkuit.
-                </p>
-
-                <div class="hero-actions">
-                    <div class="btn-group">
-                        <a href="cv-achmad.pdf" download class="btn btn-primary">
-                            <i class="fas fa-file-pdf"></i> Download CV
+                    <div class="hero-actions">
+                        <a href="assets/docs/CV-Achmad-Marufi-Siddiq.pdf" download class="btn btn-primary">
+                            Unduh CV (PDF)
                         </a>
-                        <a href="sertifikat.zip" download class="btn btn-primary btn-outline">
-                            <i class="fas fa-certificate"></i> Sertifikat
+                        <a href="#proyek" class="btn btn-secondary">
+                            Lihat Proyek
                         </a>
                     </div>
-                    <a href="#portfolio" class="btn btn-secondary">
-                        <i class="fas fa-eye"></i> Lihat Proyek
+
+                    <ul class="profile-links" aria-label="Tautan profil eksternal">
+                        <li>
+                            <a href="https://github.com/achmad-rufi" target="_blank" rel="noopener noreferrer">
+                                GitHub (achmad-rufi)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/achmad-ma-rufi-siddiq-762b8a350" target="_blank" rel="noopener noreferrer">
+                                LinkedIn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/achmad_rufi?igsh=MWx4dGw3bjBvaTZqNQ==" target="_blank" rel="noopener noreferrer">
+                                Instagram
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <figure class="hero-portrait">
+                    <img
+                        src="assets/images/profile.jpg"
+                        alt="Foto formal Achmad Ma'rufi Siddiq mengenakan jas dan dasi"
+                        width="667"
+                        height="890"
+                        fetchpriority="high"
+                    >
+                    <figcaption class="portrait-caption">Sinar Peninjauan &amp; Lampung Selatan · Angkatan 2023</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="pengalaman">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">01</span>
+                    <div>
+                        <h2>Pendidikan &amp; Pengalaman</h2>
+                        <p class="section-lead">Ringkasan akademik, kerja praktik lapangan, serta kontribusi organisasi teknis.</p>
+                    </div>
+                </div>
+
+                <div class="experience-split">
+                    <aside class="education-panel">
+                        <h3>Pendidikan</h3>
+                        <p class="edu-school">Institut Teknologi Sumatera (ITERA)</p>
+                        <p class="edu-degree">S1 Teknik Elektro · Perkiraan Lulus 2027</p>
+                        <p class="edu-gpa">IPK: 3,14 / 4,00</p>
+
+                        <h4>Mata Kuliah Relevan</h4>
+                        <ul class="course-list">
+                            <li>Power System (AB)</li>
+                            <li>Integration of Renewable Energy Systems (AB)</li>
+                            <li>Microprocessor Systems (B)</li>
+                            <li>Problem Solving with C (A)</li>
+                        </ul>
+
+                        <div class="field-highlight">
+                            <h4>Sorotan Kerja Praktik PLTS</h4>
+                            <p>
+                                Pre-commissioning PLTS on-grid 308,22 kWp (467 modul AIKO 660 Wp, 29 string, 2 inverter total 250 kW): uji polaritas &amp; Voc (722-850 V), tahanan isolasi 1000 VDC (&gt; 1 MOhm terpenuhi), urutan fasa AC, serta resistansi pembumian PV 0,32 Ohm, BOS 0,97 Ohm, dan proteksi petir 0,05 Ohm.
+                            </p>
+                        </div>
+                    </aside>
+
+                    <ol class="timeline-list">
+                        <li class="timeline-entry">
+                            <div class="timeline-meta">
+                                <span class="entry-period">Juni 2026 - Agustus 2026</span>
+                                <span class="entry-type">Kerja Praktik</span>
+                            </div>
+                            <h3>QC Konstruksi &amp; Pre-Commissioning PLTS</h3>
+                            <p class="entry-org">PT Bumi Enviro Lestari (BELSOLAR)</p>
+                            <p class="entry-desc">
+                                Melaksanakan inspeksi quality control sisi DC (29 string) dan sisi AC (Inverter, AC Combiner, Solar Service Breaker, LVMDP), pengujian pembumian (&lt; 3 Ohm), serta verifikasi tindakan korektif panjang jumper, penguncian MC4, dan kekencangan lug sebelum commissioning.
+                            </p>
+                        </li>
+
+                        <li class="timeline-entry">
+                            <div class="timeline-meta">
+                                <span class="entry-period">2023 - Sekarang</span>
+                                <span class="entry-type">Organisasi Teknis</span>
+                            </div>
+                            <h3>Anggota &amp; Pelatih Divisi Manufaktur</h3>
+                            <p class="entry-org">Tim Swarnakasa (UAV Development ITERA)</p>
+                            <p class="entry-desc">
+                                Berkontribusi dalam riset wahana UAV untuk Kontes Robot Terbang Indonesia (KRTI), integrasi elektronik, Ground Control System (GCS), sistem otonom, serta membimbing anggota baru terkait material dan manufaktur wahana.
+                            </p>
+                        </li>
+
+                        <li class="timeline-entry">
+                            <div class="timeline-meta">
+                                <span class="entry-period">2025</span>
+                                <span class="entry-type">Organisasi</span>
+                            </div>
+                            <h3>Divisi Pengembangan Anggota</h3>
+                            <p class="entry-org">Unit Robotika ITERA (UROTERA)</p>
+                            <p class="entry-desc">
+                                Aktif dalam komunitas robotika kampus dan pengembangan keterampilan teknis anggota di bidang robotika serta otomasi.
+                            </p>
+                        </li>
+
+                        <li class="timeline-entry">
+                            <div class="timeline-meta">
+                                <span class="entry-period">2024</span>
+                                <span class="entry-type">Kepanitiaan</span>
+                            </div>
+                            <h3>Staf Implementasi Teknologi</h3>
+                            <p class="entry-org">PPLK ITERA 2024</p>
+                            <p class="entry-desc">
+                                Berkolaborasi mengembangkan situs web resmi pengenalan kampus untuk mahasiswa baru serta merancang wireframe dan prototipe antarmuka pengguna di Figma.
+                            </p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="keahlian">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">02</span>
+                    <div>
+                        <h2>Keahlian Teknis</h2>
+                        <p class="section-lead">Perangkat keras, simulasi ketenagalistrikan, pemrograman, dan perangkat lunak desain yang digunakan dalam proyek nyata.</p>
+                    </div>
+                </div>
+
+                <div class="skills-table" role="region" aria-label="Daftar kategori keahlian teknis">
+                    <div class="skill-row">
+                        <h3>Kelistrikan &amp; Energi Terbarukan</h3>
+                        <ul class="tag-list">
+                            <li>Analisis Sistem Tenaga</li>
+                            <li>QC &amp; Pre-Commissioning PLTS</li>
+                            <li>Koordinasi Proteksi (TCC)</li>
+                            <li>ETAP</li>
+                            <li>PVSys</li>
+                            <li>Proteus</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row">
+                        <h3>Hardware, Mikrokontroler &amp; IoT</h3>
+                        <ul class="tag-list">
+                            <li>ESP32 / ESP32-S3 / ESP32-C3</li>
+                            <li>Arduino &amp; ATmega328P</li>
+                            <li>LoRa SX1262 &amp; nRF24L01</li>
+                            <li>SIM800L GSM</li>
+                            <li>MQTT &amp; WebSocket</li>
+                            <li>EasyEDA (Skematik &amp; PCB)</li>
+                            <li>Ground Control System (GCS)</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row">
+                        <h3>Pemrograman &amp; Web</h3>
+                        <ul class="tag-list">
+                            <li>C / C++</li>
+                            <li>Python (OpenCV / FastAPI)</li>
+                            <li>HTML / CSS / JavaScript</li>
+                            <li>MATLAB</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-row">
+                        <h3>Desain &amp; Perangkat Pendukung</h3>
+                        <ul class="tag-list">
+                            <li>AutoCAD</li>
+                            <li>SolidWorks</li>
+                            <li>Figma (UI/UX)</li>
+                            <li>Adobe Illustrator</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="proyek">
+            <div class="container">
+                <div class="section-heading section-heading-split">
+                    <div class="section-heading-left">
+                        <span class="section-index">03</span>
+                        <div>
+                            <h2>Proyek &amp; Dokumentasi</h2>
+                            <p class="section-lead">Karya ketenagalistrikan, sistem tertanam, dan otomasi yang terhubung ke repositori GitHub.</p>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
+                        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Semua</button>
+                        <button type="button" class="filter-btn" data-filter="iot" aria-pressed="false">IoT &amp; Embedded</button>
+                        <button type="button" class="filter-btn" data-filter="power" aria-pressed="false">Power &amp; PLTS</button>
+                        <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">Otomasi &amp; Web</button>
+                    </div>
+                </div>
+
+                <p class="projects-status" id="projectsStatus" aria-live="polite">Memuat daftar proyek...</p>
+
+                <div class="projects-grid" id="projectsGrid"></div>
+
+                <div class="projects-empty" id="projectsEmpty" hidden>
+                    <p>Tidak ada proyek pada kategori ini.</p>
+                    <button type="button" class="btn btn-secondary" id="resetFilterBtn">Tampilkan semua proyek</button>
+                </div>
+
+                <div class="projects-error" id="projectsError" hidden role="alert">
+                    <p>Gagal memuat data proyek. Silakan muat ulang halaman atau kunjungi repositori GitHub secara langsung.</p>
+                    <a href="https://github.com/achmad-rufi?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        Buka Daftar Repositori GitHub
                     </a>
                 </div>
+            </div>
+        </section>
 
-                <div class="social-links">
-                    <a href="https://github.com/achmad-rufi" class="social-icon"><i class="fab fa-github"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/achmad_rufi?igsh=MWx4dGw3bjBvaTZqNQ==" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <section class="section" id="kontak">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">04</span>
+                    <div>
+                        <h2>Kontak &amp; Kolaborasi</h2>
+                        <p class="section-lead">Terbuka untuk diskusi proyek ketenagalistrikan, PLTS, embedded IoT, dan kerja sama teknis.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="hero-image">
-                <div class="img-wrapper">
-                    <img src="images/profil.jpeg" alt="Profile Picture">
-                    <div class="circle-spin"></div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <div class="contact-grid">
+                    <div class="contact-details">
+                        <h3>Saluran Langsung</h3>
+                        <dl class="contact-list">
+                            <div>
+                                <dt>Domisili</dt>
+                                <dd>Sinar Peninjauan, Sumatera Selatan &amp; Bandar Lampung</dd>
+                            </div>
+                            <div>
+                                <dt>Email</dt>
+                                <dd>
+                                    <a href="mailto:achmad.123130048@student.itera.ac.id">achmad.123130048@student.itera.ac.id</a>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>WhatsApp / Telepon</dt>
+                                <dd>
+                                    <a href="tel:+6282280018326">+62 822-8001-8326</a>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Portofolio Dokumentasi</dt>
+                                <dd>
+                                    <a href="https://github.com/achmad-rufi/engineering-portfolio" target="_blank" rel="noopener noreferrer">
+                                        github.com/achmad-rufi/engineering-portfolio
+                                    </a>
+                                </dd>
+                            </div>
+                        </dl>
 
-    <div class="motto-section">
-        <div class="motto-container">
-            <i class="fas fa-quote-left quote-icon"></i>
-            <p class="motto-text">"Engineering is the closest thing to magic that exists in the world."</p>
-            <i class="fas fa-quote-right quote-icon"></i>
-        </div>
-    </div>
+                        <div class="copy-row">
+                            <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+                                Salin Alamat Email
+                            </button>
+                            <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+                        </div>
+                    </div>
 
-    <section class="journey-section" id="journey">
-        <div class="section-header">
-            <h2 class="section-title">My <span class="highlight">Journey</span></h2>
-            <div class="circuit-line"></div>
-        </div>
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-field">
+                            <label for="senderName">Nama Lengkap</label>
+                            <input type="text" id="senderName" name="senderName" placeholder="Nama Anda" autocomplete="name" required>
+                        </div>
 
-        <div class="timeline">
-            <div class="timeline-item left">
-                <div class="timeline-content glass-card" data-tilt>
-                    <div class="date">2023 - Sekarang</div>
-                    <h3>S1 Teknik Elektro</h3>
-                    <h4>Institut Teknologi Sumatera</h4>
-                    <div class="tags">
-                        <span class="tag-badge">IPK: 3.13</span>
-                        <span class="tag-badge">Power Systems</span>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item right">
-                <div class="timeline-content glass-card" data-tilt>
-                    <div class="date">2023 - Sekarang</div>
-                    <h3>Anggota Swarnakasa</h3>
-                    <h4>Komunitas UAV Development</h4>
-                    <div class="tags">
-                        <span class="tag-badge org">Leadership</span>
-                        <span class="tag-badge">Robotics</span>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item left">
-                <div class="timeline-content glass-card" data-tilt>
-                    <div class="date">2025</div>
-                    <h3>Anggota UKM UROTERA</h3>
-                    <h4>Proyek Riset / UKM Robotcs </h4>
-                    <div class="tags">
-                        <span class="tag-badge riset">Python AI</span>
-                        <span class="tag-badge">Robotics</span>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item right">
-                <div class="timeline-content glass-card" data-tilt>
-                    <div class="date">2024-2025</div>
-                    <h3>Aktif Mengikuti KRTI </h3>
-                    <h4>Bidang Racing Plane</h4>
-                    <div class="tags">
-                        <span class="tag-badge achievement">Winner</span>
-                        <span class="tag-badge">LoRaWAN</span>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item left">
-                <div class="timeline-content glass-card" data-tilt>
-                    <div class="date">2023 - Sekarang</div>
-                    <h3>Anggota Swarnakasa</h3>
-                    <h4>Komunitas UAV Development</h4>
-                    <div class="tags">
-                        <span class="tag-badge org">Leadership</span>
-                        <span class="tag-badge">Robotics</span>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item right">
-                <div class="timeline-content glass-card" data-tilt>
-                    <div class="date">2025</div>
-                    <h3>Anggota UKM UROTERA</h3>
-                    <h4>Proyek Riset / UKM Robotcs </h4>
-                    <div class="tags">
-                        <span class="tag-badge riset">Python AI</span>
-                        <span class="tag-badge">Renewable Energy</span>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item left">
-                <div class="timeline-content glass-card" data-tilt>
-                    <div class="date">2023 - Sekarang</div>
-                    <h3>Anggota Swarnakasa</h3>
-                    <h4>Komunitas UAV Development</h4>
-                    <div class="tags">
-                        <span class="tag-badge org">Leadership</span>
-                        <span class="tag-badge">Robotics</span>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item right">
-                <div class="timeline-content glass-card" data-tilt>
-                    <div class="date">2025</div>
-                    <h3>Anggota UKM UROTERA</h3>
-                    <h4>Proyek Riset / UKM Robotcs </h4>
-                    <div class="tags">
-                        <span class="tag-badge riset">Python AI</span>
-                        <span class="tag-badge">Renewable Energy</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                        <div class="form-field">
+                            <label for="senderEmail">Email</label>
+                            <input type="email" id="senderEmail" name="senderEmail" placeholder="email@contoh.com" autocomplete="email" required>
+                        </div>
 
-    <section class="stats-section" id="stats">
-        <div class="stats-container">
-            <div class="stats-grid">
-                <div class="stat-card glass-card" data-tilt>
-                    <div class="stat-icon"><i class="fas fa-rocket"></i></div>
-                    <div class="stat-info">
-                        <h3 class="stat-number" data-target="14">0</h3>
-                        <p class="stat-label">Proyek Selesai</p>
-                    </div>
-                </div>
-                <div class="stat-card glass-card" data-tilt>
-                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
-                    <div class="stat-info">
-                        <h3 class="stat-number" data-target="100">0</h3>
-                        <p class="stat-label">% Kepuasan</p>
-                    </div>
-                </div>
-                <div class="stat-card glass-card" data-tilt>
-                    <div class="stat-icon"><i class="fas fa-code"></i></div>
-                    <div class="stat-info">
-                        <h3 class="stat-number" data-target="5218">0</h3>
-                        <p class="stat-label">Lines of Code</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                        <div class="form-field">
+                            <label for="senderMessage">Pesan</label>
+                            <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Tuliskan keperluan atau detail proyek..." required></textarea>
+                        </div>
 
-    <section class="skills-section" id="skills">
-        <div class="section-header">
-            <h2 class="section-title">Technical <span class="highlight">Skills</span></h2>
-            <div class="circuit-line"></div>
-        </div>
-        <div class="skills-container">
-            <div class="skill-box glass-card" data-tilt>
-                <div class="box-header"><i class="fas fa-code"></i> <h3>Programming</h3></div>
-                <div class="tag-container">
-                    <span class="tech-tag">C/C++</span><span class="tech-tag">Python</span>
-                    <span class="tech-tag">MATLAB</span><span class="tech-tag">HTML/CSS</span>
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            Siapkan Draf Email
+                        </button>
+                        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
-            <div class="skill-box glass-card" data-tilt>
-                <div class="box-header"><i class="fas fa-microchip"></i> <h3>Hardware & IoT</h3></div>
-                <div class="tag-container">
-                    <span class="tech-tag">ESP32</span><span class="tech-tag">Arduino</span>
-                    <span class="tech-tag">PCB Design</span><span class="tech-tag">MQTT</span>
-                </div>
-            </div>
-            <div class="skill-box glass-card" data-tilt>
-                <div class="box-header"><i class="fas fa-tools"></i> <h3>Tools</h3></div>
-                <div class="tag-container">
-                    <span class="tech-tag">ETAP</span><span class="tech-tag">Proteus</span>
-                    <span class="tech-tag">SolidWork</span><span class="tech-tag">VS Code</span>
-                    <span class="tech-tag">Adobe Illustrator</span><span class="tech-tag">Easy Eda</span>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <section class="portfolio-section" id="portfolio">
-        <div class="section-header">
-            <h2 class="section-title">Selected <span class="highlight">Projects</span></h2>
-        </div>
-        <div class="carousel-container">
-            <div class="carousel-3d" id="carousel">
-                </div>
-            <div class="carousel-controls">
-                <button id="prevBtn" class="nav-btn"><i class="fas fa-chevron-left"></i></button>
-                <button id="nextBtn" class="nav-btn"><i class="fas fa-chevron-right"></i></button>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-        <div class="section-header">
-            <h2 class="section-title">Connect <span class="highlight">Signal</span></h2>
-            <div class="circuit-line"></div>
-        </div>
-        <div class="contact-container">
-            <div class="contact-info glass-card">
-                <h3><i class="fas fa-satellite-dish"></i> Transmit Data</h3>
-                <p>Siap berkolaborasi untuk proyek IoT, Web, atau Electrical Engineering.</p>
-                <div class="info-item"><i class="fas fa-map-marker-alt"></i> <span>Bandar Lampung, Indonesia</span></div>
-                <div class="info-item"><i class="fas fa-envelope"></i> <span>achmad.123130048@student.itera.ac.id</span></div>
-                <div class="info-item"><i class="fab fa-whatsapp"></i> <span>+62 822-8001-8326</span></div>
-            </div>
-            <form class="contact-form glass-card">
-                <div class="form-group">
-                    <label>ID / Name</label>
-                    <input type="text" placeholder="Enter name" required>
-                </div>
-                <div class="form-group">
-                    <label>Frequency / Email</label>
-                    <input type="email" placeholder="Enter email" required>
-                </div>
-                <div class="form-group">
-                    <label>Message Payload</label>
-                    <textarea rows="5" placeholder="Write message..." required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary send-btn">
-                    <i class="fas fa-paper-plane"></i> Send Transmission
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="footer-content">
-            <p class="footer-main">Designed & Built by Achmad Rufi &copy; 2026</p>
-            <p class="footer-sub">&lt;/&gt; with electro power</p>
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>Achmad Ma'rufi Siddiq · Teknik Elektro ITERA · 2026</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/achmad-rufi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/achmad-ma-rufi-siddiq-762b8a350" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/achmad-rufi/engineering-portfolio" target="_blank" rel="noopener noreferrer">Indeks Proyek</a></li>
+            </ul>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
-    <script src="script.js"></script>
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+        <div class="dialog-header">
+            <div>
+                <p class="dialog-category" id="dialogCategory"></p>
+                <h2 id="dialogTitle">Detail Proyek</h2>
+            </div>
+            <button type="button" class="dialog-close" id="dialogCloseBtn" aria-label="Tutup detail proyek">
+                Tutup
+            </button>
+        </div>
+        <div class="dialog-body">
+            <div class="dialog-media" id="dialogMedia"></div>
+            <p class="dialog-desc" id="dialogDesc"></p>
+            <ul class="tag-list" id="dialogTags"></ul>
+            <p class="dialog-doc-note" id="dialogDocNote"></p>
+        </div>
+        <div class="dialog-footer">
+            <a href="https://github.com/achmad-rufi" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="dialogRepoLink">
+                Buka Repositori GitHub
+            </a>
+        </div>
+    </dialog>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
