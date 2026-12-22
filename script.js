@@ -1,3 +1,5 @@
+document.documentElement.classList.add('js-ready');
+
 const projects = [
     {
         id: 'iot-railway-monitoring',
@@ -252,6 +254,7 @@ if (projectDialog && dialogCloseBtn) {
 function createProjectCard(project) {
     const card = document.createElement('article');
     card.className = 'project-card';
+    card.setAttribute('data-reveal', '');
 
     const media = document.createElement('div');
     media.className = 'project-media';
@@ -336,6 +339,7 @@ function renderProjects(filterKey) {
         filtered.forEach((proj) => {
             projectsGrid.appendChild(createProjectCard(proj));
         });
+        observeReveals();
     } catch (error) {
         if (projectsError) projectsError.hidden = false;
         if (projectsStatus) projectsStatus.textContent = 'Terjadi kesalahan saat memuat daftar proyek.';
@@ -362,6 +366,126 @@ if (resetFilterBtn) {
 }
 
 renderProjects('all');
+
+// One-time scroll reveal respecting reduced motion
+function observeReveals() {
+    const targets = document.querySelectorAll('[data-reveal]:not(.is-visible)');
+    if (targets.length === 0) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+    }
+
+    const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+            });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el) => revealObserver.observe(el));
+}
+
+observeReveals();
+
+// Subtle hero oscilloscope waveform with pause control
+(function initSignalWave() {
+    const canvas = document.getElementById('signalCanvas');
+    const toggleBtn = document.getElementById('signalToggle');
+    if (!canvas || !toggleBtn) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+        toggleBtn.hidden = true;
+        return;
+    }
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isPaused = motionQuery.matches;
+    let phase = 0;
+    let rafId = 0;
+
+    function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawFrame() {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (!width || !height) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const waves = [
+            { amp: Math.min(26, height * 0.06), freq: 0.0085, speed: 1, yRatio: 0.62, color: 'rgba(56, 189, 248, 0.22)', line: 1.5 },
+            { amp: Math.min(18, height * 0.04), freq: 0.014, speed: -0.65, yRatio: 0.72, color: 'rgba(100, 116, 139, 0.22)', line: 1 }
+        ];
+
+        waves.forEach((w) => {
+            ctx.beginPath();
+            ctx.strokeStyle = w.color;
+            ctx.lineWidth = w.line;
+            const centerY = height * w.yRatio;
+            for (let x = 0; x <= width; x += 6) {
+                const y = centerY + Math.sin(x * w.freq + phase * w.speed) * w.amp;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+        });
+    }
+
+    function updateToggleLabel() {
+        toggleBtn.textContent = isPaused ? 'Putar gelombang' : 'Jeda gelombang';
+        toggleBtn.setAttribute('aria-pressed', String(isPaused));
+    }
+
+    function tick() {
+        if (isPaused) return;
+        phase += 0.018;
+        drawFrame();
+        rafId = window.requestAnimationFrame(tick);
+    }
+
+    function setPaused(nextPaused) {
+        isPaused = nextPaused;
+        if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+        }
+        updateToggleLabel();
+        drawFrame();
+        if (!isPaused) {
+            rafId = window.requestAnimationFrame(tick);
+        }
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        drawFrame();
+    });
+
+    toggleBtn.addEventListener('click', () => {
+        setPaused(!isPaused);
+    });
+
+    motionQuery.addEventListener('change', (e) => {
+        setPaused(e.matches);
+    });
+
+    setPaused(isPaused);
+})();
 
 // Direct email copy and mailto draft composer
 const copyEmailBtn = document.getElementById('copyEmailBtn');

@@ -47,6 +47,7 @@
 
     <main id="main-content">
         <section class="hero section" id="ringkasan">
+            <canvas class="hero-signal-canvas" id="signalCanvas" aria-hidden="true"></canvas>
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <p class="hero-role">Teknik Elektro ITERA · Sistem Tenaga, PLTS &amp; Embedded IoT</p>
@@ -62,6 +63,9 @@
                         <a href="#proyek" class="btn btn-secondary">
                             Lihat Proyek
                         </a>
+                        <button type="button" class="btn signal-toggle" id="signalToggle" aria-pressed="false">
+                            Jeda gelombang
+                        </button>
                     </div>
 
                     <ul class="profile-links" aria-label="Tautan profil eksternal">
@@ -107,7 +111,7 @@
                 </div>
 
                 <div class="experience-split">
-                    <aside class="education-panel">
+                    <aside class="education-panel" data-reveal>
                         <h3>Pendidikan</h3>
                         <p class="edu-school">Institut Teknologi Sumatera (ITERA)</p>
                         <p class="edu-degree">S1 Teknik Elektro · Perkiraan Lulus 2027</p>
@@ -130,7 +134,7 @@
                     </aside>
 
                     <ol class="timeline-list">
-                        <li class="timeline-entry">
+                        <li class="timeline-entry" data-reveal>
                             <div class="timeline-meta">
                                 <span class="entry-period">Juni 2026 - Agustus 2026</span>
                                 <span class="entry-type">Kerja Praktik</span>
@@ -142,7 +146,7 @@
                             </p>
                         </li>
 
-                        <li class="timeline-entry">
+                        <li class="timeline-entry" data-reveal>
                             <div class="timeline-meta">
                                 <span class="entry-period">2023 - Sekarang</span>
                                 <span class="entry-type">Organisasi Teknis</span>
@@ -154,7 +158,7 @@
                             </p>
                         </li>
 
-                        <li class="timeline-entry">
+                        <li class="timeline-entry" data-reveal>
                             <div class="timeline-meta">
                                 <span class="entry-period">2025</span>
                                 <span class="entry-type">Organisasi</span>
@@ -166,7 +170,7 @@
                             </p>
                         </li>
 
-                        <li class="timeline-entry">
+                        <li class="timeline-entry" data-reveal>
                             <div class="timeline-meta">
                                 <span class="entry-period">2024</span>
                                 <span class="entry-type">Kepanitiaan</span>
@@ -192,7 +196,7 @@
                     </div>
                 </div>
 
-                <div class="skills-table" role="region" aria-label="Daftar kategori keahlian teknis">
+                <div class="skills-table" role="region" aria-label="Daftar kategori keahlian teknis" data-reveal>
                     <div class="skill-row">
                         <h3>Kelistrikan &amp; Energi Terbarukan</h3>
                         <ul class="tag-list">
@@ -289,7 +293,7 @@
                 </div>
 
                 <div class="contact-grid">
-                    <div class="contact-details">
+                    <div class="contact-details" data-reveal>
                         <h3>Saluran Langsung</h3>
                         <dl class="contact-list">
                             <div>
@@ -326,7 +330,7 @@
                         </div>
                     </div>
 
-                    <form class="contact-form" id="contactForm" novalidate>
+                    <form class="contact-form" id="contactForm" novalidate data-reveal>
                         <div class="form-field">
                             <label for="senderName">Nama Lengkap</label>
                             <input type="text" id="senderName" name="senderName" placeholder="Nama Anda" autocomplete="name" required>

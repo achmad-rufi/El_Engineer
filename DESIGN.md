@@ -1,12 +1,12 @@
 # Design Direction: Achmad Ma'rufi Siddiq Portfolio
 
 ## Design Read
-Reading this as: Electrical Engineering & Embedded Systems CV/Portfolio for engineering recruiters and technical collaborators, in a clean technical dark-slate style (inspired by engineering instrumentation and technical datasheets without cyberpunk neon or particle clutter), dial ENERGY 2 / RHYTHM 2 / MOTION 1.
+Reading this as: Electrical Engineering & Embedded Systems CV/Portfolio for engineering recruiters and technical collaborators, in a clean technical dark-slate style (inspired by engineering instrumentation and technical datasheets without cyberpunk neon or particle clutter), dial ENERGY 2 / RHYTHM 2 / MOTION 2.
 
 ## Dials
 - **ENERGY: 2** (clear technical hierarchy and confident display name without glitch or neon glow)
 - **RHYTHM: 2** (deliberate variation across sections: asymmetric hero, 2-column education/experience split, specification-style skills matrix, filterable project grid with detail dialog, 2-column contact block)
-- **MOTION: 1** (subtle hover/focus state transitions only; zero endless animations, zero blocking preloader, full `prefers-reduced-motion` support)
+- **MOTION: 2** (one-time scroll reveal on sections/cards, crisp hover/dialog transitions, and a subtle low-contrast oscilloscope waveform in the hero background with an explicit pause control; respects `prefers-reduced-motion`)
 
 ## Color Palette (2 core + 1 accent)
 - **Base background:** `#0B0F14`
