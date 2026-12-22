@@ -394,10 +394,10 @@ function observeReveals() {
 
 observeReveals();
 
-// Subtle hero oscilloscope waveform with pause control
-(function initSignalWave() {
-    const canvas = document.getElementById('signalCanvas');
-    const toggleBtn = document.getElementById('signalToggle');
+// Subtle PCB circuit traces and signal pulses in page background with pause control
+(function initCircuitBackground() {
+    const canvas = document.getElementById('circuitCanvas');
+    const toggleBtn = document.getElementById('motionToggle');
     if (!canvas || !toggleBtn) return;
 
     const ctx = canvas.getContext('2d');
@@ -408,51 +408,185 @@ observeReveals();
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let isPaused = motionQuery.matches;
-    let phase = 0;
     let rafId = 0;
+    let width = 0;
+    let height = 0;
+    let traces = [];
+    let pulses = [];
+
+    function mulberry32(seed) {
+        let a = seed;
+        return function () {
+            let t = (a += 0x6d2b79f5);
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    function buildCircuitLayout() {
+        const rand = mulberry32(20261222);
+        const step = 48;
+        const cols = Math.max(6, Math.ceil(width / step));
+        const rows = Math.max(6, Math.ceil(height / step));
+        const traceCount = Math.min(26, Math.max(12, Math.floor((cols * rows) / 14)));
+
+        traces = [];
+        pulses = [];
+
+        for (let i = 0; i < traceCount; i++) {
+            const horizontalFirst = rand() > 0.45;
+            let gx = Math.floor(rand() * (cols - 2)) + 1;
+            let gy = Math.floor(rand() * (rows - 2)) + 1;
+            const points = [{ x: gx * step, y: gy * step }];
+            const segments = 2 + Math.floor(rand() * 3);
+
+            for (let s = 0; s < segments; s++) {
+                const len = (1 + Math.floor(rand() * 3)) * step;
+                const dir = rand() > 0.5 ? 1 : -1;
+                const prev = points[points.length - 1];
+                let nx = prev.x;
+                let ny = prev.y;
+
+                if ((s % 2 === 0) === horizontalFirst) {
+                    nx = Math.max(step, Math.min(width - step, prev.x + dir * len));
+                    if (s > 0 && rand() > 0.4) {
+                        const diag = Math.min(24, Math.abs(nx - prev.x) * 0.4);
+                        const dy = (rand() > 0.5 ? 1 : -1) * diag;
+                        points.push({ x: prev.x + Math.sign(nx - prev.x) * diag, y: Math.max(step, Math.min(height - step, prev.y + dy)) });
+                        ny = points[points.length - 1].y;
+                    }
+                } else {
+                    ny = Math.max(step, Math.min(height - step, prev.y + dir * len));
+                }
+
+                if (nx !== prev.x || ny !== prev.y) {
+                    points.push({ x: nx, y: ny });
+                }
+            }
+
+            if (points.length < 2) continue;
+
+            const segLengths = [];
+            let totalLen = 0;
+            for (let k = 1; k < points.length; k++) {
+                const dx = points[k].x - points[k - 1].x;
+                const dy = points[k].y - points[k - 1].y;
+                const d = Math.hypot(dx, dy);
+                if (d > 1) {
+                    segLengths.push({ from: points[k - 1], to: points[k], len: d });
+                    totalLen += d;
+                }
+            }
+
+            if (totalLen < 40) continue;
+            traces.push({ points, segs: segLengths, totalLen });
+        }
+
+        const pulseCount = Math.min(traces.length, 10);
+        for (let i = 0; i < pulseCount; i++) {
+            pulses.push({
+                traceIndex: i % traces.length,
+                dist: rand() * traces[i % traces.length].totalLen,
+                speed: 0.45 + rand() * 0.55
+            });
+        }
+    }
+
+    function pointOnTrace(trace, distance) {
+        let d = ((distance % trace.totalLen) + trace.totalLen) % trace.totalLen;
+        for (let i = 0; i < trace.segs.length; i++) {
+            const seg = trace.segs[i];
+            if (d <= seg.len) {
+                const t = d / seg.len;
+                return {
+                    x: seg.from.x + (seg.to.x - seg.from.x) * t,
+                    y: seg.from.y + (seg.to.y - seg.from.y) * t
+                };
+            }
+            d -= seg.len;
+        }
+        return trace.points[trace.points.length - 1];
+    }
 
     function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildCircuitLayout();
     }
 
     function drawFrame() {
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight;
         if (!width || !height) return;
-
         ctx.clearRect(0, 0, width, height);
 
-        const waves = [
-            { amp: Math.min(26, height * 0.06), freq: 0.0085, speed: 1, yRatio: 0.62, color: 'rgba(56, 189, 248, 0.22)', line: 1.5 },
-            { amp: Math.min(18, height * 0.04), freq: 0.014, speed: -0.65, yRatio: 0.72, color: 'rgba(100, 116, 139, 0.22)', line: 1 }
-        ];
+        // Static copper/slate PCB traces and solder vias
+        ctx.lineWidth = 1.25;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
 
-        waves.forEach((w) => {
+        traces.forEach((trace) => {
             ctx.beginPath();
-            ctx.strokeStyle = w.color;
-            ctx.lineWidth = w.line;
-            const centerY = height * w.yRatio;
-            for (let x = 0; x <= width; x += 6) {
-                const y = centerY + Math.sin(x * w.freq + phase * w.speed) * w.amp;
-                if (x === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-            }
+            ctx.strokeStyle = 'rgba(100, 116, 139, 0.22)';
+            trace.points.forEach((pt, idx) => {
+                if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+            });
             ctx.stroke();
+
+            // End pads / vias
+            [trace.points[0], trace.points[trace.points.length - 1]].forEach((pad) => {
+                ctx.beginPath();
+                ctx.arc(pad.x, pad.y, 2.75, 0, Math.PI * 2);
+                ctx.fillStyle = '#0b0f14';
+                ctx.fill();
+                ctx.lineWidth = 1.25;
+                ctx.strokeStyle = 'rgba(100, 116, 139, 0.34)';
+                ctx.stroke();
+            });
+        });
+
+        // Subtle traveling signal packets along traces
+        pulses.forEach((p) => {
+            const trace = traces[p.traceIndex];
+            if (!trace) return;
+            const head = pointOnTrace(trace, p.dist);
+            const tail = pointOnTrace(trace, p.dist - 22);
+
+            const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+            grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+            grad.addColorStop(1, 'rgba(56, 189, 248, 0.6)');
+
+            ctx.beginPath();
+            ctx.moveTo(tail.x, tail.y);
+            ctx.lineTo(head.x, head.y);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(head.x, head.y, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+            ctx.fill();
         });
     }
 
     function updateToggleLabel() {
-        toggleBtn.textContent = isPaused ? 'Putar gelombang' : 'Jeda gelombang';
+        toggleBtn.textContent = isPaused ? 'Putar animasi' : 'Jeda animasi';
         toggleBtn.setAttribute('aria-pressed', String(isPaused));
     }
 
     function tick() {
         if (isPaused) return;
-        phase += 0.018;
+        pulses.forEach((p) => {
+            const trace = traces[p.traceIndex];
+            if (trace) {
+                p.dist = (p.dist + p.speed) % trace.totalLen;
+            }
+        });
         drawFrame();
         rafId = window.requestAnimationFrame(tick);
     }
