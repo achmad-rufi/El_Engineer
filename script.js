@@ -13,6 +13,7 @@ const projects = [
         width: 1536,
         height: 1024,
         repoUrl: 'https://github.com/achmad-rufi/IoT_Railway_Monitoring',
+        docUrl: 'https://github.com/achmad-rufi/IoT_Railway_Monitoring/tree/main/documentation',
         docNote: 'Dokumentasi skematik dan foto hardware tersedia pada folder documentation/ dan hardware/assets/ di repositori.'
     },
     {
@@ -27,6 +28,7 @@ const projects = [
         width: 1280,
         height: 1280,
         repoUrl: 'https://github.com/achmad-rufi/RC_Boat_TX_RX',
+        docUrl: 'https://github.com/achmad-rufi/RC_Boat_TX_RX/tree/main/documentation',
         docNote: 'Foto uji lapangan dan dokumentasi kabel tersedia pada folder docs/assets/ dan documentation/ di repositori.'
     },
     {
@@ -41,6 +43,7 @@ const projects = [
         width: 4800,
         height: 2040,
         repoUrl: 'https://github.com/achmad-rufi/engineering-portfolio',
+        docUrl: 'https://github.com/achmad-rufi/engineering-portfolio/tree/main/documentation',
         docNote: 'Rangkuman teknis tersedia di indeks engineering-portfolio.'
     },
     {
@@ -55,6 +58,7 @@ const projects = [
         width: 2000,
         height: 827,
         repoUrl: 'https://github.com/achmad-rufi/Portable-tool-for-measuring-pH-and-IOT-in-fish-ponds',
+        docUrl: 'https://github.com/achmad-rufi/Portable-tool-for-measuring-pH-and-IOT-in-fish-ponds/tree/main/documentation',
         docNote: 'Skematik dan catatan uji lapangan tersedia di folder hardware/ dan documentation/ pada repositori.'
     },
     {
@@ -69,6 +73,7 @@ const projects = [
         width: 301,
         height: 151,
         repoUrl: 'https://github.com/achmad-rufi/Making-arduino-minimum-system',
+        docUrl: 'https://github.com/achmad-rufi/Making-arduino-minimum-system/tree/main/documentation',
         docNote: 'File skematik, PCB layout, dan model 3D OBJ tersedia di folder hardware/ dan documentation/.'
     },
     {
@@ -83,6 +88,7 @@ const projects = [
         width: 914,
         height: 499,
         repoUrl: 'https://github.com/achmad-rufi/Control-Relay-for-pc',
+        docUrl: 'https://github.com/achmad-rufi/Control-Relay-for-pc/tree/main/documentation',
         docNote: 'Skematik tersedia di hardware/schematic.png dan folder documentation/ disiapkan untuk foto perakitan.'
     },
     {
@@ -97,21 +103,23 @@ const projects = [
         width: 0,
         height: 0,
         repoUrl: 'https://github.com/achmad-rufi/ESP32-C3-RC-Boxer-Controller',
+        docUrl: 'https://github.com/achmad-rufi/ESP32-C3-RC-Boxer-Controller/tree/main/documentation',
         docNote: 'Folder documentation/ telah disiapkan pada repositori ini untuk unggahan foto perakitan.'
     },
     {
-        id: 'paksa-railway-sim',
-        title: 'PAKSA: Simulator Perlintasan Kereta Api',
+        id: 'railway-crossing-plc',
+        title: 'Perlintasan Kereta Api Otomatis (FX5U & Vision)',
         category: 'automation',
         categoryLabel: 'Otomasi & Web',
-        summary: 'Simulator replay SVG berbasis web untuk sistem perlintasan kereta api otomatis menggunakan PLC Mitsubishi FX5U dan sensor JAVS18-1022K.',
-        tech: ['Mitsubishi FX5U', 'JAVS18-1022K', 'HTML/SVG', 'Otomasi'],
+        summary: 'Rancangan sistem perlintasan kereta api otomatis menggunakan PLC Mitsubishi FX5U, 4 sensor JAVS18-1022K, motor HOULE 180W, dan deteksi objek YOLO.',
+        tech: ['Mitsubishi FX5U', 'JAVS18-1022K', 'YOLO', 'Otomasi'],
         image: null,
         imageAlt: '',
         width: 0,
         height: 0,
-        repoUrl: 'https://github.com/achmad-rufi/PAKSA',
-        docNote: 'Folder documentation/ telah disiapkan pada repositori ini untuk foto prototipe lapangan.'
+        repoUrl: 'https://github.com/achmad-rufi/engineering-portfolio',
+        docUrl: 'https://github.com/achmad-rufi/engineering-portfolio/blob/main/docs/projects/08-railway-level-crossing-plc-vision.md',
+        docNote: 'Dokumentasi arsitektur dan status pra-DED tersimpan di engineering-portfolio.'
     },
     {
         id: 'esp32-mqtt-web',
@@ -125,6 +133,7 @@ const projects = [
         width: 0,
         height: 0,
         repoUrl: 'https://github.com/achmad-rufi/esp32-mqtt-control',
+        docUrl: 'https://github.com/achmad-rufi/esp32-mqtt-control/tree/main/documentation',
         docNote: 'Folder documentation/ telah disiapkan pada repositori ini untuk foto rangkaian dan tangkapan layar dashboard.'
     }
 ];
@@ -194,13 +203,14 @@ const dialogMedia = document.getElementById('dialogMedia');
 const dialogDesc = document.getElementById('dialogDesc');
 const dialogTags = document.getElementById('dialogTags');
 const dialogDocNote = document.getElementById('dialogDocNote');
+const dialogDocLink = document.getElementById('dialogDocLink');
 const dialogRepoLink = document.getElementById('dialogRepoLink');
 
 let lastFocusedTrigger = null;
 
 function openProjectModal(project, triggerElement) {
     if (!projectDialog || typeof projectDialog.showModal !== 'function') {
-        window.open(project.repoUrl, '_blank', 'noopener,noreferrer');
+        window.open(project.docUrl || project.repoUrl, '_blank', 'noopener,noreferrer');
         return;
     }
 
@@ -209,6 +219,9 @@ function openProjectModal(project, triggerElement) {
     dialogTitle.textContent = project.title;
     dialogDesc.textContent = project.summary;
     dialogDocNote.textContent = project.docNote;
+    if (dialogDocLink) {
+        dialogDocLink.href = project.docUrl || project.repoUrl;
+    }
     dialogRepoLink.href = project.repoUrl;
 
     dialogMedia.replaceChildren();
@@ -298,12 +311,19 @@ function createProjectCard(project) {
     const actions = document.createElement('div');
     actions.className = 'project-actions';
 
+    const docLink = document.createElement('a');
+    docLink.href = project.docUrl || project.repoUrl;
+    docLink.target = '_blank';
+    docLink.rel = 'noopener noreferrer';
+    docLink.className = 'btn btn-secondary';
+    docLink.textContent = 'Dokumentasi';
+
     const repoLink = document.createElement('a');
     repoLink.href = project.repoUrl;
     repoLink.target = '_blank';
     repoLink.rel = 'noopener noreferrer';
     repoLink.className = 'btn btn-secondary';
-    repoLink.textContent = 'Buka Repo';
+    repoLink.textContent = 'Repo GitHub';
 
     const detailBtn = document.createElement('button');
     detailBtn.type = 'button';
@@ -311,7 +331,7 @@ function createProjectCard(project) {
     detailBtn.textContent = 'Detail Teknis';
     detailBtn.addEventListener('click', () => openProjectModal(project, detailBtn));
 
-    actions.append(detailBtn, repoLink);
+    actions.append(detailBtn, docLink, repoLink);
     body.append(category, title, summary, tagList, actions);
     card.append(media, body);
     return card;
