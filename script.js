@@ -406,11 +406,16 @@ observeReveals();
         return;
     }
 
+    const staticLayer = document.createElement('canvas');
+    const staticCtx = staticLayer.getContext('2d');
+
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let isPaused = motionQuery.matches;
     let rafId = 0;
+    let lastTime = 0;
     let width = 0;
     let height = 0;
+    let dpr = 1;
     let traces = [];
     let pulses = [];
 
@@ -427,150 +432,243 @@ observeReveals();
     function buildCircuitLayout() {
         const rand = mulberry32(20261222);
         const step = 48;
-        const cols = Math.max(6, Math.ceil(width / step));
-        const rows = Math.max(6, Math.ceil(height / step));
-        const traceCount = Math.min(26, Math.max(12, Math.floor((cols * rows) / 14)));
+        const cols = Math.max(6, Math.floor(width / step));
+        const rows = Math.max(6, Math.floor(height / step));
+        const traceCount = Math.min(22, Math.max(10, Math.floor((cols * rows) / 16)));
 
         traces = [];
         pulses = [];
 
         for (let i = 0; i < traceCount; i++) {
-            const horizontalFirst = rand() > 0.45;
-            let gx = Math.floor(rand() * (cols - 2)) + 1;
-            let gy = Math.floor(rand() * (rows - 2)) + 1;
-            const points = [{ x: gx * step, y: gy * step }];
-            const segments = 2 + Math.floor(rand() * 3);
+            let horizontal = rand() > 0.5;
+            let cx = (Math.floor(rand() * (cols - 2)) + 1) * step;
+            let cy = (Math.floor(rand() * (rows - 2)) + 1) * step;
+            const points = [{ x: cx, y: cy }];
+            const turns = 2 + Math.floor(rand() * 3);
 
-            for (let s = 0; s < segments; s++) {
-                const len = (1 + Math.floor(rand() * 3)) * step;
-                const dir = rand() > 0.5 ? 1 : -1;
-                const prev = points[points.length - 1];
-                let nx = prev.x;
-                let ny = prev.y;
+            for (let s = 0; s < turns; s++) {
+                const cells = 1 + Math.floor(rand() * 3);
+                const sign = rand() > 0.5 ? 1 : -1;
+                const dist = cells * step * sign;
+                const chamfer = 18;
 
-                if ((s % 2 === 0) === horizontalFirst) {
-                    nx = Math.max(step, Math.min(width - step, prev.x + dir * len));
-                    if (s > 0 && rand() > 0.4) {
-                        const diag = Math.min(24, Math.abs(nx - prev.x) * 0.4);
-                        const dy = (rand() > 0.5 ? 1 : -1) * diag;
-                        points.push({ x: prev.x + Math.sign(nx - prev.x) * diag, y: Math.max(step, Math.min(height - step, prev.y + dy)) });
-                        ny = points[points.length - 1].y;
+                let nx = cx;
+                let ny = cy;
+
+                if (horizontal) {
+                    const targetX = cx + dist;
+                    if (targetX < step || targetX > (cols - 1) * step) {
+                        nx = cx - dist;
+                    } else {
+                        nx = targetX;
                     }
+                    if (nx < step || nx > (cols - 1) * step) break;
+
+                    if (s > 0 && Math.abs(nx - cx) > chamfer * 2 && rand() > 0.35) {
+                        const diagY = cy + (rand() > 0.5 ? chamfer : -chamfer);
+                        if (diagY >= step && diagY <= (rows - 1) * step) {
+                            points.push({ x: cx + Math.sign(nx - cx) * chamfer, y: diagY });
+                            cy = diagY;
+                        }
+                    }
+                    points.push({ x: nx, y: cy });
+                    cx = nx;
                 } else {
-                    ny = Math.max(step, Math.min(height - step, prev.y + dir * len));
+                    const targetY = cy + dist;
+                    if (targetY < step || targetY > (rows - 1) * step) {
+                        ny = cy - dist;
+                    } else {
+                        ny = targetY;
+                    }
+                    if (ny < step || ny > (rows - 1) * step) break;
+
+                    if (s > 0 && Math.abs(ny - cy) > chamfer * 2 && rand() > 0.35) {
+                        const diagX = cx + (rand() > 0.5 ? chamfer : -chamfer);
+                        if (diagX >= step && diagX <= (cols - 1) * step) {
+                            points.push({ x: diagX, y: cy + Math.sign(ny - cy) * chamfer });
+                            cx = diagX;
+                        }
+                    }
+                    points.push({ x: cx, y: ny });
+                    cy = ny;
                 }
 
-                if (nx !== prev.x || ny !== prev.y) {
-                    points.push({ x: nx, y: ny });
-                }
+                horizontal = !horizontal;
             }
 
             if (points.length < 2) continue;
 
-            const segLengths = [];
+            const segs = [];
             let totalLen = 0;
             for (let k = 1; k < points.length; k++) {
                 const dx = points[k].x - points[k - 1].x;
                 const dy = points[k].y - points[k - 1].y;
                 const d = Math.hypot(dx, dy);
-                if (d > 1) {
-                    segLengths.push({ from: points[k - 1], to: points[k], len: d });
+                if (d > 2) {
+                    segs.push({ from: points[k - 1], to: points[k], len: d, startD: totalLen, endD: totalLen + d });
                     totalLen += d;
                 }
             }
 
-            if (totalLen < 40) continue;
-            traces.push({ points, segs: segLengths, totalLen });
+            if (totalLen < 90) continue;
+            traces.push({ points, segs, totalLen });
         }
 
-        const pulseCount = Math.min(traces.length, 10);
+        const pulseCount = Math.min(traces.length, 9);
         for (let i = 0; i < pulseCount; i++) {
+            const trace = traces[i % traces.length];
+            const tailLen = 54 + rand() * 26;
+            const cycleLen = trace.totalLen + tailLen + 70;
             pulses.push({
                 traceIndex: i % traces.length,
-                dist: rand() * traces[i % traces.length].totalLen,
-                speed: 0.45 + rand() * 0.55
+                dist: rand() * cycleLen,
+                speed: 44 + rand() * 28,
+                tailLen,
+                cycleLen
             });
         }
     }
 
+    function renderStaticTraces() {
+        if (!staticCtx) return;
+        staticLayer.width = canvas.width;
+        staticLayer.height = canvas.height;
+        staticCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        staticCtx.clearRect(0, 0, width, height);
+
+        staticCtx.lineCap = 'round';
+        staticCtx.lineJoin = 'round';
+
+        traces.forEach((trace) => {
+            staticCtx.beginPath();
+            staticCtx.lineWidth = 1.25;
+            staticCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+            trace.points.forEach((pt, idx) => {
+                if (idx === 0) staticCtx.moveTo(pt.x, pt.y);
+                else staticCtx.lineTo(pt.x, pt.y);
+            });
+            staticCtx.stroke();
+
+            // Solder pads / vias at start and end
+            [trace.points[0], trace.points[trace.points.length - 1]].forEach((pad) => {
+                staticCtx.beginPath();
+                staticCtx.arc(pad.x, pad.y, 2.8, 0, Math.PI * 2);
+                staticCtx.fillStyle = '#0b0f14';
+                staticCtx.fill();
+                staticCtx.lineWidth = 1.25;
+                staticCtx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+                staticCtx.stroke();
+            });
+        });
+    }
+
     function pointOnTrace(trace, distance) {
-        let d = ((distance % trace.totalLen) + trace.totalLen) % trace.totalLen;
+        const clamped = Math.max(0, Math.min(trace.totalLen, distance));
         for (let i = 0; i < trace.segs.length; i++) {
             const seg = trace.segs[i];
-            if (d <= seg.len) {
-                const t = d / seg.len;
+            if (clamped <= seg.endD) {
+                const t = (clamped - seg.startD) / seg.len;
                 return {
                     x: seg.from.x + (seg.to.x - seg.from.x) * t,
                     y: seg.from.y + (seg.to.y - seg.from.y) * t
                 };
             }
-            d -= seg.len;
         }
         return trace.points[trace.points.length - 1];
     }
 
+    function drawPulsePolyline(trace, startD, endD, alphaScale) {
+        const steps = 14;
+        const span = endD - startD;
+        if (span <= 0.5) return;
+
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let i = 0; i < steps; i++) {
+            const d0 = startD + (span * i) / steps;
+            const d1 = startD + (span * (i + 1)) / steps;
+            const progress = (i + 1) / steps;
+            const eased = progress * progress;
+
+            // Collect exact polyline points between d0 and d1 so corners bend cleanly
+            const subPts = [pointOnTrace(trace, d0)];
+            for (let s = 0; s < trace.segs.length; s++) {
+                const segEnd = trace.segs[s].endD;
+                if (segEnd > d0 && segEnd < d1) {
+                    subPts.push(trace.segs[s].to);
+                }
+            }
+            subPts.push(pointOnTrace(trace, d1));
+
+            ctx.beginPath();
+            subPts.forEach((pt, idx) => {
+                if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+            });
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(eased * 0.65 * alphaScale).toFixed(3)})`;
+            ctx.lineWidth = 1.2 + eased * 1.1;
+            ctx.stroke();
+        }
+    }
+
     function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = Math.max(1, Math.floor(width * dpr));
         canvas.height = Math.max(1, Math.floor(height * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         buildCircuitLayout();
+        renderStaticTraces();
     }
 
     function drawFrame() {
         if (!width || !height) return;
         ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(staticLayer, 0, 0, width, height);
 
-        // Static copper/slate PCB traces and solder vias
-        ctx.lineWidth = 1.25;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        traces.forEach((trace) => {
-            ctx.beginPath();
-            ctx.strokeStyle = 'rgba(100, 116, 139, 0.22)';
-            trace.points.forEach((pt, idx) => {
-                if (idx === 0) ctx.moveTo(pt.x, pt.y);
-                else ctx.lineTo(pt.x, pt.y);
-            });
-            ctx.stroke();
-
-            // End pads / vias
-            [trace.points[0], trace.points[trace.points.length - 1]].forEach((pad) => {
-                ctx.beginPath();
-                ctx.arc(pad.x, pad.y, 2.75, 0, Math.PI * 2);
-                ctx.fillStyle = '#0b0f14';
-                ctx.fill();
-                ctx.lineWidth = 1.25;
-                ctx.strokeStyle = 'rgba(100, 116, 139, 0.34)';
-                ctx.stroke();
-            });
-        });
-
-        // Subtle traveling signal packets along traces
         pulses.forEach((p) => {
             const trace = traces[p.traceIndex];
             if (!trace) return;
-            const head = pointOnTrace(trace, p.dist);
-            const tail = pointOnTrace(trace, p.dist - 22);
 
-            const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-            grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
-            grad.addColorStop(1, 'rgba(56, 189, 248, 0.6)');
+            const startD = Math.max(0, p.dist - p.tailLen);
+            const endD = Math.min(trace.totalLen, p.dist);
 
-            ctx.beginPath();
-            ctx.moveTo(tail.x, tail.y);
-            ctx.lineTo(head.x, head.y);
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 2;
-            ctx.stroke();
+            if (endD > startD) {
+                const fadeIn = Math.min(1, p.dist / 28);
+                const fadeOut = Math.min(1, Math.max(0, (trace.totalLen + p.tailLen - p.dist) / 36));
+                const envelope = fadeIn * fadeOut;
 
-            ctx.beginPath();
-            ctx.arc(head.x, head.y, 2.2, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
-            ctx.fill();
+                if (envelope > 0.02) {
+                    drawPulsePolyline(trace, startD, endD, envelope);
+
+                    if (p.dist <= trace.totalLen) {
+                        const head = pointOnTrace(trace, p.dist);
+                        ctx.beginPath();
+                        ctx.arc(head.x, head.y, 4.5, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(56, 189, 248, ${(0.18 * envelope).toFixed(3)})`;
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.arc(head.x, head.y, 2, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(125, 211, 252, ${(0.9 * envelope).toFixed(3)})`;
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // Subtle arrival ring on destination pad
+            const arrivalOffset = p.dist - trace.totalLen;
+            if (arrivalOffset >= 0 && arrivalOffset <= 32) {
+                const t = arrivalOffset / 32;
+                const endPad = trace.points[trace.points.length - 1];
+                ctx.beginPath();
+                ctx.arc(endPad.x, endPad.y, 3 + t * 5, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(56, 189, 248, ${((1 - t) * 0.45).toFixed(3)})`;
+                ctx.lineWidth = 1.25;
+                ctx.stroke();
+            }
         });
     }
 
@@ -579,20 +677,22 @@ observeReveals();
         toggleBtn.setAttribute('aria-pressed', String(isPaused));
     }
 
-    function tick() {
+    function tick(now) {
         if (isPaused) return;
+        const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+        lastTime = now;
+
         pulses.forEach((p) => {
-            const trace = traces[p.traceIndex];
-            if (trace) {
-                p.dist = (p.dist + p.speed) % trace.totalLen;
-            }
+            p.dist = (p.dist + p.speed * dt) % p.cycleLen;
         });
+
         drawFrame();
         rafId = window.requestAnimationFrame(tick);
     }
 
     function setPaused(nextPaused) {
         isPaused = nextPaused;
+        lastTime = 0;
         if (rafId) {
             window.cancelAnimationFrame(rafId);
             rafId = 0;
