@@ -107,6 +107,56 @@ const projects = [
         docNote: 'Skematik tersedia di hardware/schematic.png dan folder documentation/ disiapkan untuk foto perakitan.'
     },
     {
+        id: 'buku-kas-pwa',
+        title: 'Buku Kas: Pencatat Keuangan & Jadwal PWA',
+        category: 'automation',
+        categoryLabel: 'Otomasi & Web',
+        summary: 'Aplikasi PWA personal (Next.js 15, TypeScript) dan Android TWA untuk pencatatan pengeluaran bulanan (foto struk, suara, manual via Gemini API) serta jadwal & to-do tersinkron ke Google Drive, Sheets, dan Calendar dengan ekspor .xlsx.',
+        tech: ['Next.js 15', 'TypeScript', 'Gemini API', 'Google APIs', 'Android TWA'],
+        image: 'assets/images/projects/buku-kas-dashboard-pengeluaran.png',
+        imageAlt: 'Antarmuka dashboard pengeluaran bulanan Buku Kas dengan ringkasan total pengeluaran, transaksi terbesar, dan grafik donut kategori',
+        imageFit: 'contain',
+        width: 819,
+        height: 964,
+        gallery: [
+            {
+                label: 'Dashboard Kas',
+                src: 'assets/images/projects/buku-kas-dashboard-pengeluaran.png',
+                alt: 'Antarmuka dashboard pengeluaran bulanan Buku Kas dengan ringkasan total pengeluaran, transaksi terbesar, dan grafik donut kategori',
+                width: 819,
+                height: 964,
+                caption: 'Dashboard pengeluaran bulanan: ringkasan total bulan berjalan, rata-rata harian, transaksi terbesar, dan grafik donut kategori.'
+            },
+            {
+                label: 'Input Pengeluaran',
+                src: 'assets/images/projects/buku-kas-modal-input.png',
+                alt: 'Modal catat pengeluaran baru pada Buku Kas dengan pilihan Foto Struk, Bicara Suara, dan Ketik Manual',
+                width: 827,
+                height: 958,
+                caption: 'Modal pencatatan pengeluaran baru dengan tiga mode input: foto struk, suara Bahasa Indonesia, dan ketik manual.'
+            },
+            {
+                label: 'Jadwal & To-Do',
+                src: 'assets/images/projects/buku-kas-dashboard-jadwal.png',
+                alt: 'Antarmuka dashboard Jadwal dan To-Do Buku Kas menampilkan agenda hari ini, tautan Drive dan Calendar, serta daftar kegiatan',
+                width: 804,
+                height: 950,
+                caption: 'Dashboard Jadwal & To-Do dengan agenda hari ini, tautan Sheet/Drive/Calendar, filter tab, dan check-in harian.'
+            },
+            {
+                label: 'Edit & Calendar',
+                src: 'assets/images/projects/buku-kas-edit-jadwal-calendar.png',
+                alt: 'Form edit jadwal dan pengingat Google Calendar di Buku Kas dengan pilihan hari pengulangan, jumlah minggu semester, dan menit pengingat',
+                width: 679,
+                height: 950,
+                caption: 'Form detail jadwal dengan konfigurasi pengulangan semester/mingguan dan pengingat Google Calendar sebelum acara.'
+            }
+        ],
+        repoUrl: 'https://github.com/achmad-rufi/pencatat-keuangan',
+        docUrl: 'https://github.com/achmad-rufi/pencatat-keuangan#dokumentasi-antarmuka',
+        docNote: 'Tersedia 4 tangkapan layar antarmuka di panel detail ini serta dokumentasi teknis di docs/images/ pada repositori GitHub (repositori bersifat privat untuk penggunaan pribadi tanpa tautan live app publik).'
+    },
+    {
         id: 'esp32-c3-rc-boxer',
         title: 'ESP32-C3 Wi-Fi RC Controller (Boxer Mode)',
         category: 'iot',
@@ -240,13 +290,69 @@ function openProjectModal(project, triggerElement) {
     dialogRepoLink.href = project.repoUrl;
 
     dialogMedia.replaceChildren();
-    if (project.image) {
+    const galleryItems = Array.isArray(project.gallery) && project.gallery.length > 0
+        ? project.gallery
+        : (project.image
+            ? [{
+                label: 'Dokumentasi',
+                src: project.image,
+                alt: project.imageAlt,
+                width: project.width,
+                height: project.height,
+                caption: ''
+            }]
+            : []);
+
+    if (galleryItems.length > 0) {
         const img = document.createElement('img');
-        img.src = project.image;
-        img.alt = project.imageAlt;
-        img.width = project.width;
-        img.height = project.height;
-        dialogMedia.appendChild(img);
+        const captionEl = document.createElement('p');
+        captionEl.className = 'dialog-media-caption';
+
+        const applyMediaItem = (index) => {
+            const current = galleryItems[index];
+            img.src = current.src;
+            img.alt = current.alt;
+            img.width = current.width;
+            img.height = current.height;
+            if (current.caption) {
+                captionEl.textContent = `${index + 1} / ${galleryItems.length} · ${current.caption}`;
+                captionEl.hidden = false;
+            } else {
+                captionEl.textContent = '';
+                captionEl.hidden = true;
+            }
+        };
+
+        applyMediaItem(0);
+        dialogMedia.append(img, captionEl);
+
+        if (galleryItems.length > 1) {
+            const nav = document.createElement('div');
+            nav.className = 'dialog-gallery-nav';
+            nav.setAttribute('role', 'group');
+            nav.setAttribute('aria-label', 'Pilih tangkapan layar dokumentasi');
+
+            const buttons = [];
+            galleryItems.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `dialog-gallery-btn${idx === 0 ? ' is-active' : ''}`;
+                btn.textContent = item.label || `Gambar ${idx + 1}`;
+                btn.setAttribute('aria-pressed', String(idx === 0));
+                btn.addEventListener('click', () => {
+                    applyMediaItem(idx);
+                    buttons.forEach((otherBtn, otherIdx) => {
+                        const active = otherIdx === idx;
+                        otherBtn.classList.toggle('is-active', active);
+                        otherBtn.setAttribute('aria-pressed', String(active));
+                    });
+                });
+                buttons.push(btn);
+                nav.appendChild(btn);
+            });
+
+            dialogMedia.appendChild(nav);
+        }
     }
 
     dialogTags.replaceChildren();
@@ -293,6 +399,9 @@ function createProjectCard(project) {
         img.width = project.width;
         img.height = project.height;
         img.loading = 'lazy';
+        if (project.imageFit === 'contain') {
+            img.className = 'is-contain';
+        }
         media.appendChild(img);
     } else {
         const placeholder = document.createElement('p');
