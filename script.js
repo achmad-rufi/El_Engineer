@@ -2,6 +2,21 @@ document.documentElement.classList.add('js-ready');
 
 const projects = [
     {
+        id: 'plts-ongrid-gku1-itera',
+        title: 'PLTS On-Grid Rooftop GKU1 ITERA (178,56 kWp)',
+        category: 'power',
+        categoryLabel: 'Power & PLTS',
+        summary: 'Perancangan terpadu PLTS atap 288 modul Trina 620 Wp (178,56 kWp DC / 150 kW AC) pada AutoCAD 2027, simulasi PVsyst 7.4.8 (261.243 kWh/tahun, PR 82,63%), dan analisis aliran daya ETAP 21 pada 3 skenario operasi.',
+        tech: ['PVsyst 7.4.8', 'ETAP 21', 'AutoCAD 2027', 'Huawei 50KTL-M3', 'Trina 620 Wp'],
+        image: 'assets/images/projects/plts-gku1-etap-siang.png',
+        imageAlt: 'Diagram satu garis ETAP 21 PLTS On-Grid Rooftop GKU1 ITERA 178,56 kWp saat kondisi siang dengan ekspor daya ke jaringan PLN 20 kV',
+        width: 1098,
+        height: 702,
+        repoUrl: 'https://github.com/achmad-rufi/PLTS-OnGrid-Rooftop-GKU1-ITERA',
+        docUrl: 'https://github.com/achmad-rufi/PLTS-OnGrid-Rooftop-GKU1-ITERA/tree/main/documentation',
+        docNote: 'Dokumentasi PDF AutoCAD 2D/3D/SLD, laporan PVsyst 7.4.8, dan hasil simulasi ETAP 21 tersedia di folder documentation/ pada repositori ini.'
+    },
+    {
         id: 'iot-railway-monitoring',
         title: 'IoT Railway Monitoring (LoRa)',
         category: 'iot',
