@@ -676,7 +676,8 @@ button:disabled {
     font-size: 0.86rem;
 }
 
-.project-actions .btn-primary {
+.project-actions .btn-primary,
+.project-actions .btn-span {
     grid-column: 1 / -1;
 }
 
@@ -972,6 +973,10 @@ html.js-ready [data-reveal].is-visible {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.dialog-footer .btn[hidden] {
+    display: none;
 }
 
 /* Tablet breakpoint */

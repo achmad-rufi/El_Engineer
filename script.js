@@ -66,15 +66,38 @@ const projects = [
         title: 'Meteran pH Portabel IoT (KKN)',
         category: 'iot',
         categoryLabel: 'IoT & Embedded',
-        summary: 'Perangkat ukur pH dan tinggi air tambak berbasis ESP32, sensor pH, sensor ultrasonik, layar LCD I2C, relay 2-kanal, dan modem seluler SIM800L.',
-        tech: ['ESP32', 'Sensor pH', 'Ultrasonik', 'SIM800L', 'Relay'],
-        image: 'assets/images/projects/ph-monitor-schematic.png',
-        imageAlt: 'Skematik rangkaian meteran pH portabel IoT berbasis ESP32 dan SIM800L',
-        width: 2000,
-        height: 827,
+        summary: 'Perangkat ukur pH dan tinggi air tambak berbasis ESP32, sensor pH, sensor ultrasonik, layar LCD I2C, relay 2-kanal, dan modem seluler SIM800L yang terintegrasi dengan web monitoring KKN Desa Margo Lestari.',
+        tech: ['ESP32', 'Sensor pH', 'Ultrasonik', 'SIM800L', 'Web IoT'],
+        image: 'assets/images/projects/ph-monitor-hardware.jpg',
+        imageAlt: 'Foto prototipe perangkat keras meteran pH dan ketinggian air portabel berbasis ESP32, SIM800L, modul relay 2-kanal, sensor ultrasonik HC-SR04, baterai 18650, dan modul sensor pH',
+        imageFit: 'contain',
+        width: 876,
+        height: 1280,
+        gallery: [
+            {
+                label: 'Foto Hardware',
+                src: 'assets/images/projects/ph-monitor-hardware.jpg',
+                alt: 'Foto prototipe perangkat keras meteran pH dan ketinggian air portabel berbasis ESP32, SIM800L, modul relay 2-kanal, sensor ultrasonik HC-SR04, baterai 18650, dan modul sensor pH',
+                width: 876,
+                height: 1280,
+                caption: 'Perakitan perangkat keras: ESP32, modul GSM SIM800L, modul relay 2-kanal, sensor ultrasonik HC-SR04, modul sensor pH, dan catu daya baterai 18650.'
+            },
+            {
+                label: 'Skematik Rangkaian',
+                src: 'assets/images/projects/ph-monitor-schematic.png',
+                alt: 'Skematik rangkaian meteran pH portabel IoT berbasis ESP32 dan SIM800L',
+                width: 2000,
+                height: 827,
+                caption: 'Skematik koneksi pin ESP32 dengan sensor pH, sensor ultrasonik, relay 2-kanal, LCD I2C, dan SIM800L.'
+            }
+        ],
         repoUrl: 'https://github.com/achmad-rufi/Portable-tool-for-measuring-pH-and-IOT-in-fish-ponds',
-        docUrl: 'https://github.com/achmad-rufi/Portable-tool-for-measuring-pH-and-IOT-in-fish-ponds/tree/main/documentation',
-        docNote: 'Skematik dan catatan uji lapangan tersedia di folder hardware/ dan documentation/ pada repositori.'
+        repoLabel: 'Repo Hardware',
+        docUrl: 'https://www.itera.ac.id/bantu-pembudidaya-ikan-mahasiswa-itera-rancang-alat-pantau-ph-dan-ketinggian-air-otomatis/',
+        docLabel: 'Dokumentasi (ITERA)',
+        secondaryRepoUrl: 'https://github.com/KKN-MARGOLESTARI-T31/Web-IoT-Monitoring-pH-dan-Ketinggian-Air',
+        secondaryRepoLabel: 'Repo Web Monitoring (KKN)',
+        docNote: 'Dokumentasi liputan resmi ITERA, foto hardware, skematik rangkaian di folder hardware/, serta repositori web monitoring KKN Desa Margo Lestari.'
     },
     {
         id: 'atmega328p-minsys',
@@ -270,6 +293,7 @@ const dialogTags = document.getElementById('dialogTags');
 const dialogDocNote = document.getElementById('dialogDocNote');
 const dialogDocLink = document.getElementById('dialogDocLink');
 const dialogRepoLink = document.getElementById('dialogRepoLink');
+const dialogSecondaryRepoLink = document.getElementById('dialogSecondaryRepoLink');
 
 let lastFocusedTrigger = null;
 
@@ -286,8 +310,19 @@ function openProjectModal(project, triggerElement) {
     dialogDocNote.textContent = project.docNote;
     if (dialogDocLink) {
         dialogDocLink.href = project.docUrl || project.repoUrl;
+        dialogDocLink.textContent = project.docLabel ? `Buka ${project.docLabel}` : 'Buka Dokumentasi';
     }
     dialogRepoLink.href = project.repoUrl;
+    dialogRepoLink.textContent = project.repoLabel ? `Buka ${project.repoLabel}` : 'Buka Repositori GitHub';
+    if (dialogSecondaryRepoLink) {
+        if (project.secondaryRepoUrl) {
+            dialogSecondaryRepoLink.href = project.secondaryRepoUrl;
+            dialogSecondaryRepoLink.textContent = project.secondaryRepoLabel || 'Repositori Web Proyek';
+            dialogSecondaryRepoLink.hidden = false;
+        } else {
+            dialogSecondaryRepoLink.hidden = true;
+        }
+    }
 
     dialogMedia.replaceChildren();
     const galleryItems = Array.isArray(project.gallery) && project.gallery.length > 0
@@ -440,14 +475,14 @@ function createProjectCard(project) {
     docLink.target = '_blank';
     docLink.rel = 'noopener noreferrer';
     docLink.className = 'btn btn-secondary';
-    docLink.textContent = 'Dokumentasi';
+    docLink.textContent = project.docLabel || 'Dokumentasi';
 
     const repoLink = document.createElement('a');
     repoLink.href = project.repoUrl;
     repoLink.target = '_blank';
     repoLink.rel = 'noopener noreferrer';
     repoLink.className = 'btn btn-secondary';
-    repoLink.textContent = 'Repo GitHub';
+    repoLink.textContent = project.repoLabel || 'Repo GitHub';
 
     const detailBtn = document.createElement('button');
     detailBtn.type = 'button';
@@ -456,6 +491,15 @@ function createProjectCard(project) {
     detailBtn.addEventListener('click', () => openProjectModal(project, detailBtn));
 
     actions.append(detailBtn, docLink, repoLink);
+    if (project.secondaryRepoUrl) {
+        const secondaryRepoLink = document.createElement('a');
+        secondaryRepoLink.href = project.secondaryRepoUrl;
+        secondaryRepoLink.target = '_blank';
+        secondaryRepoLink.rel = 'noopener noreferrer';
+        secondaryRepoLink.className = 'btn btn-secondary btn-span';
+        secondaryRepoLink.textContent = project.secondaryRepoLabel || 'Repo Proyek Terkait';
+        actions.appendChild(secondaryRepoLink);
+    }
     body.append(category, title, summary, tagList, actions);
     card.append(media, body);
     return card;
